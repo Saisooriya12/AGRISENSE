@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="AgriSense smart agriculture monitoring dashboard">
+    <title>AgriSense | Overview</title>
+    <link rel="stylesheet" href="file.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#overview" aria-label="AgriSense overview">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span>AgriSense</span>
+            </a>
+            <p class="sidebar-label">WORKSPACE</p>
+            <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+                <a class="nav-link" href="#overview" data-page-link="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">01</span>Overview</a>
+                <a class="nav-link" href="#live-monitoring" data-page-link="live-monitoring"><span class="nav-icon" aria-hidden="true">02</span>Live Monitoring</a>
+                <a class="nav-link" href="#analytics" data-page-link="analytics"><span class="nav-icon" aria-hidden="true">03</span>Analytics</a>
+                <a class="nav-link" href="#irrigation" data-page-link="irrigation"><span class="nav-icon" aria-hidden="true">04</span>Irrigation Management</a>
+                <a class="nav-link" href="#crop-recommendations" data-page-link="crop-recommendations"><span class="nav-icon" aria-hidden="true">05</span>Crop Recommendations</a>
+                <a class="nav-link" href="#alerts" data-page-link="alerts"><span class="nav-icon" aria-hidden="true">06</span>Alerts &amp; Notifications</a>
+                <a class="nav-link" href="#reports" data-page-link="reports"><span class="nav-icon" aria-hidden="true">07</span>Reports</a>
+                <a class="nav-link" href="#devices" data-page-link="devices"><span class="nav-icon" aria-hidden="true">08</span>Device Management</a>
+                <a class="nav-link" href="#settings" data-page-link="settings"><span class="nav-icon" aria-hidden="true">09</span>Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <span class="sidebar-status-dot" aria-hidden="true"></span>
+                <span>Sensor data is clearly marked when unavailable</span>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">AGRISENSE / FARM WORKSPACE</p>
+                    <h1 id="page-title">Overview</h1>
+                    <p class="topbar-description" id="page-description">Current field conditions and farm health.</p>
+                </div>
+                <div class="connection" id="connection-indicator" aria-live="polite">
+                    <span class="connection-dot" aria-hidden="true"></span>
+                    <span id="connection-status">Awaiting data</span>
+                </div>
+            </header>
+
+            <main class="page-content">
+                <section class="page-view" id="overview" data-page-title="Overview" data-page-description="Current field conditions and farm health.">
+                    <div class="page-intro">
+                        <div>
+                            <p class="eyebrow">FIELD SNAPSHOT</p>
+                            <h2>Environmental conditions</h2>
+                            <p class="muted">Latest reported sensor readings. Missing fields are shown as unavailable.</p>
+                        </div>
+                        <span class="refresh-note">Auto-refreshes every 10 seconds</span>
+                    </div>
+                    <div class="sensor-grid">
+                        <article class="sensor-card">
+                            <div class="sensor-heading"><span class="sensor-icon icon-green" aria-hidden="true">°</span><h3>Temperature</h3></div>
+                            <p class="sensor-value" id="temp" aria-live="polite">Unavailable</p>
+                            <p class="sensor-caption">Air temperature</p>
+                        </article>
+                        <article class="sensor-card">
+                            <div class="sensor-heading"><span class="sensor-icon icon-blue" aria-hidden="true">%</span><h3>Humidity</h3></div>
+                            <p class="sensor-value" id="hum" aria-live="polite">Unavailable</p>
+                            <p class="sensor-caption">Relative air humidity</p>
+                        </article>
+                        <article class="sensor-card">
+                            <div class="sensor-heading"><span class="sensor-icon icon-green" aria-hidden="true">◌</span><h3>Soil moisture</h3></div>
+                            <p class="sensor-value" id="soil" aria-live="polite">Unavailable</p>
+                            <p class="sensor-caption">Water in the soil</p>
+                        </article>
+                        <article class="sensor-card">
+                            <div class="sensor-heading"><span class="sensor-icon icon-amber" aria-hidden="true">pH</span><h3>Soil pH</h3></div>
+                            <p class="sensor-value" id="ph" aria-live="polite">Unavailable</p>
+                            <p class="sensor-caption">Soil acidity level</p>
+                        </article>
+                    </div>
+
+                    <div class="content-grid overview-lower">
+                        <article class="panel chart-panel">
+                            <div class="panel-heading">
+                                <div><p class="eyebrow">RECENT HISTORY</p><h2>Soil moisture trend</h2></div>
+                                <a class="text-link" href="#analytics">View analytics</a>
+                            </div>
+                            <div class="chart-frame" id="overview-chart" role="img" aria-label="Soil moisture history chart">
+                                <p class="empty-state">Historical readings are not available yet.</p>
+                            </div>
+                            <p class="chart-footnote" id="overview-chart-meta">ThingSpeak history will appear when configured.</p>
+                        </article>
+                        <article class="panel">
+                            <div class="panel-heading"><div><p class="eyebrow">DECISION SUPPORT</p><h2>Farm insights</h2></div></div>
+                            <div class="insight-list">
+                                <div class="insight-row"><span>Field alert</span><strong id="alert" aria-live="polite">Waiting for sensor data</strong></div>
+                                <div class="insight-row"><span>Farm health</span><strong id="status" aria-live="polite">Waiting for sensor data</strong></div>
+                                <div class="insight-row"><span>Crop guidance</span><strong id="crop" aria-live="polite">Waiting for sensor data</strong></div>
+                                <div class="insight-row"><span>Outlook</span><strong id="prediction" aria-live="polite">Waiting for sensor data</strong></div>
+                            </div>
+                            <p class="updated-at">Last reported <time id="last-updated">Not yet</time></p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="page-view" id="live-monitoring" data-page-title="Live Monitoring" data-page-description="Recent sensor readings received from ThingSpeak.">
+                    <div class="page-intro">
+                        <div><p class="eyebrow">LIVE FEED</p><h2>Sensor monitoring</h2><p class="muted">Choose a signal and time window. Charts use reported readings only.</p></div>
+                        <button class="button button-secondary" id="refresh-history" type="button">Refresh history</button>
+                    </div>
+                    <article class="panel">
+                        <div class="filter-row">
+                            <label class="field-label" for="monitor-sensor">Sensor
+                                <select id="monitor-sensor">
+                                    <option value="temperature">Temperature</option>
+                                    <option value="humidity">Humidity</option>
+                                    <option value="soil">Soil moisture</option>
+                                    <option value="ph">Soil pH</option>
+                                    <option value="light">Light level</option>
+                                </select>
+                            </label>
+                            <label class="field-label" for="monitor-range">Time window
+                                <select id="monitor-range">
+                                    <option value="24">Last 24 hours</option>
+                                    <option value="7" selected>Last 7 days</option>
+                                    <option value="30">Last 30 days</option>
+                                </select>
+                            </label>
+                            <span class="filter-summary" id="monitor-summary">No history loaded</span>
+                        </div>
+                        <div class="chart-frame chart-large" id="monitor-chart" role="img" aria-label="Selected sensor history chart">
+                            <p class="empty-state">Historical readings are not available yet.</p>
+                        </div>
+                    </article>
+                    <article class="panel table-panel">
+                        <div class="panel-heading"><div><p class="eyebrow">RECENT SAMPLES</p><h2>Latest readings</h2></div></div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th scope="col">Reported at</th><th scope="col">Temperature</th><th scope="col">Humidity</th><th scope="col">Soil moisture</th><th scope="col">Soil pH</th><th scope="col">Light</th></tr></thead>
+                                <tbody id="readings-table-body"><tr><td colspan="6" class="empty-cell">No readings available.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="page-view" id="analytics" data-page-title="Analytics" data-page-description="Explore historical sensor readings and their ranges.">
+                    <div class="page-intro">
+                        <div><p class="eyebrow">HISTORICAL DATA</p><h2>Sensor analytics</h2><p class="muted">Summaries are calculated only from available ThingSpeak samples.</p></div>
+                        <div class="date-filters">
+                            <label class="field-label" for="analytics-from">From<input type="date" id="analytics-from"></label>
+                            <label class="field-label" for="analytics-to">To<input type="date" id="analytics-to"></label>
+                        </div>
+                    </div>
+                    <div class="summary-grid" id="analytics-summaries"></div>
+                    <div class="analytics-grid" id="analytics-charts"></div>
+                    <p class="chart-footnote" id="analytics-meta"></p>
+                </section>
+
+                <section class="page-view" id="irrigation" data-page-title="Irrigation Management" data-page-description="Review soil moisture guidance and reported pump status.">
+                    <div class="page-intro"><div><p class="eyebrow">WATER MANAGEMENT</p><h2>Irrigation overview</h2><p class="muted">Recommendations are advisory; the ESP32 currently runs its relay logic locally.</p></div></div>
+                    <div class="content-grid">
+                        <article class="panel status-panel">
+                            <p class="eyebrow">REPORTED PUMP STATE</p>
+                            <h2 id="irrigation-status">Unavailable</h2>
+                            <p class="muted" id="irrigation-status-detail">No irrigation state has been reported by the device.</p>
+                        </article>
+                        <article class="panel recommendation-panel">
+                            <p class="eyebrow">SOIL MOISTURE GUIDANCE</p>
+                            <h2 id="irrigation-recommendation">Waiting for soil moisture data</h2>
+                            <p class="muted">Dashboard advisory threshold: <strong id="irrigation-threshold-value">30%</strong></p>
+                            <p class="field-help">The ESP32 relay currently uses its own 40% soil-moisture threshold. Dashboard settings do not change that firmware value.</p>
+                            <a class="text-link" href="#settings">Adjust alert thresholds</a>
+                        </article>
+                    </div>
+                    <article class="panel note-panel">
+                        <h2>Control availability</h2>
+                        <p id="irrigation-control-note">Remote pump control is not configured. This dashboard will not send commands to the irrigation relay.</p>
+                    </article>
+                </section>
+
+                <section class="page-view" id="crop-recommendations" data-page-title="Crop Recommendations" data-page-description="Rule-based guidance derived from current sensor readings.">
+                    <div class="page-intro"><div><p class="eyebrow">FIELD GUIDANCE</p><h2>Crop recommendations</h2><p class="muted">Recommendations are shown only when the required sensor readings are available.</p></div></div>
+                    <article class="panel crop-panel">
+                        <div class="crop-mark" aria-hidden="true">✳</div>
+                        <div><p class="eyebrow">CURRENT RULE-BASED SUGGESTION</p><h2 id="crop-page-result">Unavailable</h2><p class="muted" id="crop-page-detail">Waiting for actual sensor data.</p></div>
+                    </article>
+                    <div class="summary-grid crop-data-grid">
+                        <article class="summary-card"><span>Soil moisture</span><strong id="crop-soil">Unavailable</strong></article>
+                        <article class="summary-card"><span>Temperature</span><strong id="crop-temperature">Unavailable</strong></article>
+                        <article class="summary-card"><span>Soil pH</span><strong id="crop-ph">Unavailable</strong></article>
+                    </div>
+                    <p class="disclaimer">Guidance uses simple thresholds and is not a substitute for local agronomic advice or soil testing.</p>
+                </section>
+
+                <section class="page-view" id="alerts" data-page-title="Alerts &amp; Notifications" data-page-description="Current sensor conditions compared with your saved alert thresholds.">
+                    <div class="page-intro"><div><p class="eyebrow">THRESHOLD WATCH</p><h2>Alerts &amp; notifications</h2><p class="muted">Alerts are generated in this browser from current readings. They are not push notifications.</p></div><a class="button button-secondary" href="#settings">Configure thresholds</a></div>
+                    <div class="alert-summary" id="alert-summary" aria-live="polite">Waiting for sensor data.</div>
+                    <div class="alert-list" id="alerts-list"><p class="empty-state">Alerts will appear when readings are available.</p></div>
+                    <p class="chart-footnote" id="alerts-last-check">Last evaluated: not yet.</p>
+                </section>
+
+                <section class="page-view" id="reports" data-page-title="Reports" data-page-description="Filter loaded ThingSpeak samples and export them as CSV.">
+                    <div class="page-intro"><div><p class="eyebrow">DATA EXPORT</p><h2>Sensor reports</h2><p class="muted">Exports contain only data currently loaded from the configured channel.</p></div></div>
+                    <article class="panel report-panel">
+                        <div class="date-filters">
+                            <label class="field-label" for="report-from">From<input type="date" id="report-from"></label>
+                            <label class="field-label" for="report-to">To<input type="date" id="report-to"></label>
+                            <button class="button button-primary" type="button" id="download-report">Download CSV</button>
+                        </div>
+                        <p class="report-result" id="report-status" aria-live="polite">No readings available for export.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th scope="col">Reported at</th><th scope="col">Temperature</th><th scope="col">Humidity</th><th scope="col">Soil moisture</th><th scope="col">Soil pH</th><th scope="col">Light</th><th scope="col">Pump</th></tr></thead>
+                                <tbody id="report-table-body"><tr><td colspan="7" class="empty-cell">No readings available.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="page-view" id="devices" data-page-title="Device Management" data-page-description="Check the configured data channel and latest device communication.">
+                    <div class="page-intro"><div><p class="eyebrow">DEVICE HEALTH</p><h2>Connection status</h2><p class="muted">Status is inferred from the timestamp of the latest ThingSpeak feed.</p></div></div>
+                    <div class="summary-grid device-grid">
+                        <article class="summary-card"><span>Feed status</span><strong id="device-connectivity">Awaiting configuration</strong></article>
+                        <article class="summary-card"><span>Last communication</span><strong id="device-age">Not available</strong></article>
+                        <article class="summary-card"><span>ThingSpeak channel</span><strong id="device-channel">Not configured</strong></article>
+                    </div>
+                    <article class="panel">
+                        <div class="panel-heading"><div><p class="eyebrow">DATA AVAILABILITY</p><h2>Reported fields</h2></div></div>
+                        <div class="field-status-grid" id="device-fields"></div>
+                        <p class="disclaimer">ThingSpeak mapping: field 1 temperature, field 2 humidity, field 3 soil moisture, field 4 pH, field 5 light, field 6 irrigation state. The current firmware does not publish pH because no pH sensor is configured. A successful channel response does not independently verify physical sensor operation.</p>
+                    </article>
+                    <a class="text-link" href="#settings">Open channel settings</a>
+                </section>
+
+                <section class="page-view" id="settings" data-page-title="Settings" data-page-description="Configure the ThingSpeak channel and browser-side alert thresholds.">
+                    <div class="page-intro"><div><p class="eyebrow">PREFERENCES</p><h2>Dashboard settings</h2><p class="muted">Settings are stored locally in this browser. No channel write key is stored here.</p></div></div>
+                    <form class="panel settings-form" id="settings-form">
+                        <fieldset>
+                            <legend>ThingSpeak data source</legend>
+                            <label class="field-label" for="channel-id">Channel ID
+                                <input id="channel-id" name="channelId" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter a public channel ID" pattern="[0-9]+" required>
+                            </label>
+                            <p class="field-help">The dashboard reads public channel data. Configure the write API key on the ESP32, not here.</p>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Alert thresholds</legend>
+                            <div class="settings-grid">
+                                <label class="field-label" for="setting-temp-max">High temperature (°C)<input id="setting-temp-max" type="number" min="-50" max="80" step="0.5" required></label>
+                                <label class="field-label" for="setting-soil-min">Low soil moisture (%)<input id="setting-soil-min" type="number" min="0" max="100" step="1" required></label>
+                                <label class="field-label" for="setting-humidity-max">Low humidity (%)<input id="setting-humidity-max" type="number" min="0" max="100" step="1" required></label>
+                                <label class="field-label" for="setting-ph-min">Low soil pH<input id="setting-ph-min" type="number" min="0" max="14" step="0.1" required></label>
+                                <label class="field-label" for="setting-ph-max">High soil pH<input id="setting-ph-max" type="number" min="0" max="14" step="0.1" required></label>
+                            </div>
+                        </fieldset>
+                        <div class="form-actions">
+                            <button class="button button-primary" type="submit">Save settings</button>
+                            <button class="button button-secondary" type="button" id="reset-settings">Reset thresholds</button>
+                            <span class="form-message" id="settings-message" aria-live="polite"></span>
+                        </div>
+                    </form>
+                </section>
+            </main>
+            <footer class="app-footer"><span>AgriSense</span><span>Smart insights for healthier fields</span></footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
